@@ -1,4 +1,4 @@
-const BOT_TOKEN = '8915688395:AAG01msf24L6trUNVhYE2fxeiMOA7bQY0LI';
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const API_URL = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const WEB_APP_URL = 'https://qr-code-component-three-sand.vercel.app';
 
@@ -24,6 +24,8 @@ const MOTIVATION_QUOTES = [
 ];
 
 export default async function handler(req, res) {
+  if (!process.env.CRON_SECRET || req.headers?.authorization !== `Bearer ${process.env.CRON_SECRET}`) return res.status(401).json({error: 'Unauthorized'});
+  if (!BOT_TOKEN) return res.status(503).json({error: 'Bot is not configured'});
   try {
     const now = new Date();
     // Rotate smoothly by day of year

@@ -1,4 +1,4 @@
-const BOT_TOKEN = '8915688395:AAG01msf24L6trUNVhYE2fxeiMOA7bQY0LI';
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const API_URL = `https://api.telegram.org/bot${BOT_TOKEN}`;
 const WEB_APP_URL = 'https://qr-code-component-three-sand.vercel.app';
 
@@ -30,14 +30,7 @@ export default async function handler(req, res) {
     }
 
     const text = (msg.text || '').trim();
-    if (
-      !text.startsWith('/start') &&
-      !text.startsWith('/open') &&
-      !text.startsWith('/app') &&
-      !text.startsWith('/status') &&
-      !text.startsWith('/briefing') &&
-      !text.startsWith('/today')
-    ) {
+    if (!text.startsWith('/start') && !text.startsWith('/open') && !text.startsWith('/app') && !text.startsWith('/status')) {
       return res.status(200).json({ ok: true, note: 'Command ignored' });
     }
 
@@ -45,12 +38,7 @@ export default async function handler(req, res) {
     const usernameClean = (fromUser.username || '').replace(/^@/, '').toLowerCase().trim();
     const firstNameLower = (fromUser.first_name || '').toLowerCase().trim();
 
-    const isCreator =
-      usernameClean === 'a7rcana' ||
-      usernameClean === 'x417e' ||
-      usernameClean === 'maxim_fit' ||
-      usernameClean === 'oqpie' ||
-      fromUser.id === 8180640504;
+    const isCreator = Number(fromUser.id) === 8934852439 || Number(fromUser.id) === 8180640504;
 
     const isArtemiy =
       usernameClean === 'yarvexor' ||
@@ -75,18 +63,7 @@ export default async function handler(req, res) {
     } catch {}
 
     let replyText = '';
-    const isBriefing = text.startsWith('/briefing') || text.startsWith('/today');
-
-    if (isBriefing) {
-      const todayRu = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
-      replyText = `⚡ <b>PROJECT 417 // ЕЖЕДНЕВНЫЙ БРИФИНГ</b>\n` +
-        `📅 <i>${todayRu}</i>\n\n` +
-        `👤 Атлет: <b>${fromUser.first_name || 'Атлет'}</b>\n` +
-        `🎯 Авторегуляция: <b>Double Progression активна (+2.5 кг к закрытым сетам)</b>\n` +
-        `💧 Норма гидратации: <b>2500 мл (баланс электролитов)</b>\n` +
-        `⚡ Готовность ЦНС: <b>Оптимальный Sweet Spot (ACWR 0.8–1.3)</b>\n\n` +
-        `Нажмите кнопку ниже для старта тренировки:`;
-    } else if (isCreator) {
+    if (isCreator) {
       replyText = `⚡ <b>PROJECT 417 // СИСТЕМА АКТИВНА</b>\n\n` +
         `Приветствую, Создатель (<b>${fromUser.first_name || 'Максим'}</b>).\n` +
         `Статус доступа: <b>SUPER ADMIN • ID #417-MAX</b>\n\n` +
@@ -122,8 +99,8 @@ export default async function handler(req, res) {
             ],
             [
               {
-                text: '💬 Связь с Создателем (@a7rcana)',
-                url: 'https://t.me/a7rcana',
+                text: '💬 Связь с Создателем (@a7cana)',
+                url: 'https://t.me/a7cana',
               },
             ],
           ],
