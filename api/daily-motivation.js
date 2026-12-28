@@ -55,9 +55,8 @@ export default async function handler(req, res) {
     }
 
     const messageText =
-      `⚡ <b>PROJECT 417 // УТРЕННИЙ БОЕВОЙ ПИНГ (10:00)</b>\n\n` +
-      `${quote}\n\n` +
-      `<i>Статус: Синдикат требует явки на тренировку.</i>`;
+      `<b>SETFORM · Напоминание о тренировке</b>\n\n` +
+      `${quote}`;
 
     // 1. Send motivation to Artemiy (@yarvexor)
     const sendRes = await fetch(`${API_URL}/sendMessage`, {
@@ -71,7 +70,7 @@ export default async function handler(req, res) {
           inline_keyboard: [
             [
               {
-                text: '⚡ Открыть терминал PROJECT 417',
+                text: 'Открыть SETFORM',
                 web_app: { url: WEB_APP_URL },
               },
             ],
@@ -90,7 +89,7 @@ export default async function handler(req, res) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           chat_id: CREATOR_CHAT_ID,
-          text: `⚡ <b>PROJECT 417 // МОТИВАЦИЯ АРТЕМИЮ ДОСТАВЛЕНА</b>\n\nАртемию (@yarvexor) отправлен утренний разнос:\n<i>"${quote}"</i>`,
+          text: `<b>SETFORM · Напоминание отправлено</b>\n\nАртемию (@yarvexor) отправлено утреннее сообщение:\n<i>"${quote}"</i>`,
           parse_mode: 'HTML',
         }),
       });

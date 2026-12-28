@@ -6,15 +6,18 @@ export default async function handler(req, res) {
   if (req.method === 'GET') {
     return res.status(200).json({
       status: 'online',
-      protocol: 'PROJECT 417 // BIOMECHANICAL PERFORMANCE PROTOCOL',
-      version: 'v4.1.7-prod',
-      provider: 'Vercel Serverless Edge (24/7 Free Cloud)',
+      brand: 'SETFORM',
+      bot: '@setform_bot',
       timestamp: new Date().toISOString(),
     });
   }
 
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  if (!BOT_TOKEN) {
+    return res.status(503).json({ ok: false, error: 'Bot token is not configured' });
   }
 
   try {
@@ -46,7 +49,7 @@ export default async function handler(req, res) {
       firstNameLower === 'artemiy' ||
       fromUser.id === 1007600503;
 
-    // Pin the WebApp Menu Button for this user so it's always available
+    // Pin the WebApp Menu Button for this user
     try {
       await fetch(`${API_URL}/setChatMenuButton`, {
         method: 'POST',
@@ -55,7 +58,7 @@ export default async function handler(req, res) {
           chat_id: chatId,
           menu_button: {
             type: 'web_app',
-            text: 'PROJECT 417',
+            text: 'SETFORM',
             web_app: { url: WEB_APP_URL },
           },
         }),
@@ -64,22 +67,20 @@ export default async function handler(req, res) {
 
     let replyText = '';
     if (isCreator) {
-      replyText = `⚡ <b>PROJECT 417 // СИСТЕМА АКТИВНА</b>\n\n` +
-        `Приветствую, Создатель (<b>${fromUser.first_name || 'Максим'}</b>).\n` +
-        `Статус доступа: <b>SUPER ADMIN • ID #417-MAX</b>\n\n` +
-        `Система развернута в автономном облаке (24/7). Ноутбук полностью освобожден от нагрузок.\n` +
-        `Готова к тренировочным циклам, биомеханическому учету и управлению атлетами.`;
+      replyText =
+        `<b>SETFORM</b>\n\n` +
+        `Привет, <b>${fromUser.first_name || 'Максим'}</b>.\n` +
+        `Профиль создателя активен. Программы, журнал подходов и прогресс готовы к работе.`;
     } else if (isArtemiy) {
-      replyText = `⚡ <b>PROJECT 417 // ДОСТУП АВТОРИЗОВАН</b>\n\n` +
-        `Приветствуем в закрытом дивизионе, <b>Артемий (@yarvexor)</b>.\n` +
-        `Статус доступа: <b>РЕЗИДЕНТ СИНДИКАТА • ID #417-ART</b>\n\n` +
-        `Персональный скоростно-силовой протокол и антропометрия инициализированы.\n` +
-        `Нажмите кнопку ниже для запуска биомеханического терминала:`;
+      replyText =
+        `<b>SETFORM</b>\n\n` +
+        `Привет, <b>Артемий (@yarvexor)</b>.\n` +
+        `Твоя программа тренировок и история прогресса готовы. Нажми кнопку ниже, чтобы открыть приложение.`;
     } else {
-      replyText = `⚡ <b>PROJECT 417 // BIOMECHANICAL PERFORMANCE PROTOCOL</b>\n\n` +
-        `Приветствуем в закрытом дивизионе атлетической подготовки, <b>${fromUser.first_name || 'Атлет'}</b>.\n\n` +
-        `Доступ осуществляется строго для авторизованных резидентов синдиката.\n` +
-        `Нажмите кнопку ниже для запуска биомеханического терминала:`;
+      replyText =
+        `<b>SETFORM</b>\n\n` +
+        `Привет, <b>${fromUser.first_name || 'Атлет'}</b>.\n` +
+        `Тренировки, программы и прогресс в одном месте. Доступ открыт по приглашению.`;
     }
 
     await fetch(`${API_URL}/sendMessage`, {
@@ -93,13 +94,13 @@ export default async function handler(req, res) {
           inline_keyboard: [
             [
               {
-                text: '⚡ Открыть PROJECT 417',
+                text: 'Открыть SETFORM',
                 web_app: { url: WEB_APP_URL },
               },
             ],
             [
               {
-                text: '💬 Связь с Создателем (@a7cana)',
+                text: 'Связаться с @a7cana',
                 url: 'https://t.me/a7cana',
               },
             ],

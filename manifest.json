@@ -1,32 +1,22 @@
 {
-  "name": "PROJECT 417 — Closed Syndicate",
-  "short_name": "PROJECT 417",
-  "description": "Biomechanical Performance Protocol • Closed Division",
+  "name": "SETFORM — Тренировки и прогресс",
+  "short_name": "SETFORM",
+  "description": "Тренировки, программы и прогресс в спокойном ритме",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0B0B0B",
-  "theme_color": "#0B0B0B",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
   "icons": [
     {
-      "src": "/favicon-16x16.png",
-      "sizes": "16x16",
-      "type": "image/png"
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     },
     {
-      "src": "/favicon-32x32.png",
-      "sizes": "32x32",
-      "type": "image/png"
-    },
-    {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
-    },
-    {
-      "src": "/logo-417.png",
+      "src": "/logo-417.svg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
